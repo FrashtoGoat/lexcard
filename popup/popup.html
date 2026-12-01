@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>LexCard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="tabs">
+      <button class="tab active" data-tab="words">📖 生词本</button>
+      <button class="tab" data-tab="history">🕘 历史</button>
+    </div>
+    <button id="openOptions" class="icon-btn" title="设置">⚙</button>
+  </header>
+
+  <section id="tab-words">
+    <div class="toolbar">
+      <span id="wordCount" class="count"></span>
+      <span class="spacer"></span>
+      <button id="exportWords" class="mini">导出 txt</button>
+      <button id="clearWords" class="mini danger">清空</button>
+    </div>
+    <ul id="wordList" class="list"></ul>
+    <div id="wordsEmpty" class="empty hidden">还没有生词<br>在网页上划词后点 ☆ 收藏</div>
+  </section>
+
+  <section id="tab-history" class="hidden">
+    <div class="toolbar">
+      <span id="histCount" class="count"></span>
+      <span class="spacer"></span>
+      <button id="clearHistory" class="mini danger">清空</button>
+    </div>
+    <ul id="historyList" class="list"></ul>
+    <div id="historyEmpty" class="empty hidden">暂无翻译记录</div>
+  </section>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

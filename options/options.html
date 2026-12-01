@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>LexCard · 设置</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font: 14px/1.7 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      color: #1f2328; background: #f6f8fa; display: flex; justify-content: center; padding: 40px 20px;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: #14171c; color: #e6e6e6; }
+      .card { background: #1e2126 !important; border-color: rgba(255,255,255,.1) !important; }
+      .hint { color: #9aa0a6 !important; }
+      textarea { background: #14171c !important; color: #e6e6e6 !important; border-color: rgba(255,255,255,.2) !important; }
+    }
+    .card {
+      width: 560px; max-width: 100%; background: #fff; border: 1px solid #eaeef2;
+      border-radius: 12px; padding: 28px 32px;
+    }
+    h1 { font-size: 18px; margin-bottom: 4px; }
+    .hint { color: #6e7781; font-size: 12px; margin-bottom: 22px; }
+    h2 { font-size: 13.5px; margin: 22px 0 8px; color: #4f7cff; }
+    label.row { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; cursor: pointer; }
+    label.row input { margin-top: 4px; accent-color: #4f7cff; }
+    .sub { color: #6e7781; font-size: 12px; }
+    textarea {
+      width: 100%; height: 110px; border: 1px solid #d0d7de; border-radius: 8px;
+      padding: 10px; font: 12px/1.6 Consolas, monospace; resize: vertical; background: #fff;
+    }
+    .actions { margin-top: 24px; display: flex; align-items: center; gap: 12px; }
+    #save {
+      background: #4f7cff; color: #fff; border: 0; border-radius: 8px;
+      padding: 8px 28px; font-size: 14px; cursor: pointer;
+    }
+    #save:hover { background: #3f66e0; }
+    #status { color: #1a7f37; font-size: 13px; opacity: 0; transition: opacity .2s; }
+    #status.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>⚙ LexCard 设置</h1>
+    <div class="hint">所有设置保存在浏览器本地。翻译源均为免费公共服务，无需 API Key。</div>
+
+    <h2>触发</h2>
+    <label class="row">
+      <input type="checkbox" id="autoTranslate">
+      <span>划词后自动弹出翻译卡片<span class="sub">（关闭后只能通过生词本查看已收藏内容）</span></span>
+    </label>
+    <label class="row">
+      <input type="checkbox" id="translateSentence">
+      <span>允许翻译整句 / 短语<span class="sub">（关闭则只翻译单个单词）</span></span>
+    </label>
+
+    <h2>翻译源</h2>
+    <label class="row">
+      <input type="checkbox" id="useYoudao">
+      <span>有道词典<span class="sub">（中文释义 + 英美音标，国内直连稳定）</span></span>
+    </label>
+    <label class="row">
+      <input type="checkbox" id="useFreeDict">
+      <span>Free Dictionary API<span class="sub">（音标备选 + 英文释义与例句）</span></span>
+    </label>
+    <label class="row">
+      <input type="checkbox" id="useGoogle">
+      <span>Google 整句翻译<span class="sub">（默认关闭，非官方接口；开启后不可达时自动回退 MyMemory）</span></span>
+    </label>
+
+    <h2>黑名单域名</h2>
+    <div class="hint">以下网站上禁用划词翻译，每行一个域名（如 mail.example.com）</div>
+    <textarea id="blacklist" placeholder="example.com&#10;mail.google.com"></textarea>
+
+    <div class="actions">
+      <button id="save">保存</button>
+      <span id="status">已保存 ✓</span>
+    </div>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# 发布包不入库（走 GitHub Releases）
+dist/
+
+.DS_Store
+Thumbs.db
+*.log

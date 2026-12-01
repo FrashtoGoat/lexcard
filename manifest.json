@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "LexCard 词卡划译",
+  "short_name": "LexCard",
+  "version": "1.0.0",
+  "description": "LexCard 词卡划译 — 划词即出中文卡片：英美音标、真人发音、生词本、翻译历史。有道/Free Dictionary/MyMemory 多源自动回退，全部免费无需 API Key。",
+  "permissions": ["storage", "offscreen"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "LexCard · 生词本/历史",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "host_permissions": [
+    "https://dict.youdao.com/*",
+    "https://api.dictionaryapi.dev/*",
+    "https://translate.googleapis.com/*",
+    "https://api.mymemory.translated.net/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
