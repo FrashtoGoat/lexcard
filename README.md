@@ -34,7 +34,10 @@
 3. 开启右上角 **开发者模式**
 4. 点 **加载已解压的扩展程序**，选择本目录
 
-> 商店地址：Chrome Web Store / Edge Add-ons 上架后补充链接。
+**商店直装：**
+
+- Edge 商店（一键安装）：https://microsoftedge.microsoft.com/addons/detail/lexcard-%E8%AF%8D%E5%8D%A1%E5%88%92%E8%AF%91/ioglaimekggakjnikfbdmnbimbfjjaep
+- Chrome Web Store：审核中
 
 ## 🚀 使用
 

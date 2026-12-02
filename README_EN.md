@@ -34,7 +34,10 @@
 3. Enable **Developer mode**
 4. Click **Load unpacked** and pick the folder
 
-> Store links: to be added after Chrome Web Store / Edge Add-ons review.
+**Install from store:**
+
+- Edge Add-ons (one-click): https://microsoftedge.microsoft.com/addons/detail/lexcard-%E8%AF%8D%E5%8D%A1%E5%88%92%E8%AF%91/ioglaimekggakjnikfbdmnbimbfjjaep
+- Chrome Web Store: under review
 
 ## 🚀 Usage
 
